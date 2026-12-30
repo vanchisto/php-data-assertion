@@ -1,0 +1,181 @@
+<?php declare(strict_types=1);
+
+namespace Tests\Unit\Traits\Var\Basic;
+
+use PHPUnit\Framework\Attributes\DataProvider;
+use Tests\Unit\Traits\BasicTraitsTestCase;
+use Vanchisto\Data\Assertion\Assertion as A;
+use Vanchisto\Data\Validation\Exceptions\VariableException;
+
+class AssocTraitTest extends BasicTraitsTestCase
+{
+    /**
+     * @return list<array{0: mixed, 1: bool}>
+     */
+    public static function isAssocDataProvider(): array
+    {
+        return static::buildDataSet([
+            ['STDOUT' => STDOUT],
+            ['a' => 0, 'b' => 1],
+            [1 => 10, 10 => 100],
+            ['x' => '0.0', 'y' => '1.0', 'z' => '-1.0'],
+            ['position', 'x' => 125, 'y' => 125],
+            ['STDOUT' => STDOUT, 'b' => 1, 'z' => '-1.0', 'empty-array' => []],
+            ['type' => 'color', 255, 255, 255],
+            ['' => '']
+        ]);
+    }
+
+    /**
+     * @param mixed $value
+     * @param bool $isCorrect
+     * @return void
+     */
+    #[DataProvider('isAssocDataProvider')]
+    public function testVarIsAssoc(mixed $value, bool $isCorrect): void
+    {
+        $this->expectExceptionIfNot($isCorrect, VariableException::class);
+        A::varIsAssoc($value);
+    }
+
+    /**
+     * @return list<array{0: mixed, 1: bool}>
+     */
+    public static function isAssocLenDataProvider(): array
+    {
+        return static::buildDataSet([
+            ['STDOUT' => STDOUT],
+            ['a' => 0, 'b' => 1],
+            [1 => 10, 10 => 100],
+            ['x' => '0.0', 'y' => '1.0', 'z' => '-1.0'],
+            ['position', 'x' => 125, 'y' => 125],
+            ['STDOUT' => STDOUT, 'b' => 1, 'z' => '-1.0', 'empty-array' => []],
+            ['type' => 'color', 255, 255, 255],
+            ['' => '']
+        ]);
+    }
+
+    /**
+     * @param mixed $value
+     * @param bool $isCorrect
+     * @return void
+     */
+    #[DataProvider('isAssocLenDataProvider')]
+    public function testVarIsAssocLen(mixed $value, bool $isCorrect): void
+    {
+        $this->expectExceptionIfNot($isCorrect, VariableException::class);
+        A::varIsAssocLen($value);
+    }
+
+    /**
+     * @return list<array{0: mixed, 1: bool}>
+     */
+    public static function isEmptyAssocDataProvider(): array
+    {
+        return static::buildDataSet([]);
+    }
+
+    /**
+     * @param mixed $value
+     * @param bool $isCorrect
+     * @return void
+     */
+    #[DataProvider('isEmptyAssocDataProvider')]
+    public function testVarIsEmptyAssoc(mixed $value, bool $isCorrect): void
+    {
+        $this->expectExceptionIfNot($isCorrect, VariableException::class);
+        A::varIsEmptyAssoc($value);
+    }
+
+    /**
+     * @return list<array{0: mixed, 1: bool}>
+     */
+    public static function isAssocSoloDataProvider(): array
+    {
+        return static::buildDataSet([
+            ['STDOUT' => STDOUT],
+            ['' => '']
+        ]);
+    }
+
+    /**
+     * @param mixed $value
+     * @param bool $isCorrect
+     * @return void
+     */
+    #[DataProvider('isAssocSoloDataProvider')]
+    public function testVarIsAssocSolo(mixed $value, bool $isCorrect): void
+    {
+        $this->expectExceptionIfNot($isCorrect, VariableException::class);
+        A::varIsAssocSolo($value);
+    }
+
+    /**
+     * @return list<array{0: mixed, 1: bool}>
+     */
+    public static function isAssocPairDataProvider(): array
+    {
+        return static::buildDataSet([
+            ['a' => 0, 'b' => 1],
+            [1 => 10, 10 => 100]
+        ]);
+    }
+
+    /**
+     * @param mixed $value
+     * @param bool $isCorrect
+     * @return void
+     */
+    #[DataProvider('isAssocPairDataProvider')]
+    public function testVarIsAssocPair(mixed $value, bool $isCorrect): void
+    {
+        $this->expectExceptionIfNot($isCorrect, VariableException::class);
+        A::varIsAssocPair($value);
+    }
+
+    /**
+     * @return list<array{0: mixed, 1: bool}>
+     */
+    public static function isAssocTrioDataProvider(): array
+    {
+        return static::buildDataSet([
+            ['x' => '0.0', 'y' => '1.0', 'z' => '-1.0'],
+            ['position', 'x' => 125, 'y' => 125]
+        ]);
+    }
+
+    /**
+     * @param mixed $value
+     * @param bool $isCorrect
+     * @return void
+     */
+    #[DataProvider('isAssocTrioDataProvider')]
+    public function testVarIsAssocTrio(mixed $value, bool $isCorrect): void
+    {
+        $this->expectExceptionIfNot($isCorrect, VariableException::class);
+        A::varIsAssocTrio($value);
+    }
+
+    /**
+     * @return list<array{0: mixed, 1: bool}>
+     */
+    public static function isAssocQuadDataProvider(): array
+    {
+        return static::buildDataSet([
+            ['STDOUT' => STDOUT, 'b' => 1, 'z' => '-1.0', 'empty-array' => []],
+            ['type' => 'color', 255, 255, 255]
+        ]);
+    }
+
+    /**
+     * @param mixed $value
+     * @param bool $isCorrect
+     * @return void
+     */
+    #[DataProvider('isAssocQuadDataProvider')]
+    public function testVarIsAssocQuad(mixed $value, bool $isCorrect): void
+    {
+        $this->expectExceptionIfNot($isCorrect, VariableException::class);
+        A::varIsAssocQuad($value);
+    }
+}

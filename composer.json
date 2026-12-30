@@ -1,0 +1,54 @@
+{
+  "name": "vanchisto/php-data-assertion",
+  "description": "Vanchisto PHP Data Assertion",
+  "keywords": [
+    "vanchisto",
+    "data",
+    "validation",
+    "assertion",
+    "phpstan",
+    "static analysis"
+  ],
+  "type": "library",
+  "license": "MIT",
+  "authors": [
+    {
+      "name": "Ivan Chistyakov",
+      "email": "vanchisto@gmail.com"
+    }
+  ],
+  "autoload": {
+    "psr-4": {
+      "Vanchisto\\Data\\Assertion\\": "src/"
+    }
+  },
+  "autoload-dev": {
+    "psr-4": {
+      "Build\\": "build/",
+      "Tests\\": "tests/"
+    }
+  },
+  "minimum-stability": "stable",
+  "require": {
+    "php": "^8.4",
+    "vanchisto/php-data-validation": "^1.0.0"
+  },
+  "require-dev": {
+    "roave/security-advisories": "dev-latest",
+    "vanchisto/php-coding-style": "^1.1.0",
+    "vanchisto/php-testing": "^1.0.0"
+  },
+  "scripts": {
+    "build": "Build\\BuildCommand::run",
+    "test": [
+      "php-cs-fixer fix",
+      "phpcs -p",
+      "phpstan analyze",
+      "phpunit"
+    ]
+  },
+  "config": {
+    "sort-packages": true,
+    "optimize-autoloader": true
+  }
+}
